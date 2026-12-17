@@ -9,11 +9,11 @@ redirect_from:
 
 <h1>ABOUT ME</h1>
 
-Hihi, I am a PhD student in Marketing at the Desautels Faculty of Management, McGill University, specializing in Quantitative Marketing.
+Hi! I am a PhD student in Marketing at the Desautels Faculty of Management, McGill University, specializing in quantitative marketing.
 
-My research interests lie at the intersection of advertising, healthcare marketing, and digital platforms. My previous research primarily focused on tourism marketing and advertising effectiveness. Currently, my doctoral research focuses on how firms and consumers interact within evolving digital environments using quantitative methods.
+My research interests center on digital platforms. I am particularly interested in leveraging large-scale data on consumption, retail transactions, and advertising to inform platform governance and improve outcomes for various stakeholders.
 
-Prior to joining McGill, I earned my Master Degree in Marketing Analytics from the Simon Business School at the University of Rochester and Bachelor Degree in Tourism Business Management from Macao University of Tourism.
+My interest in marketing research began during my undergraduate studies at Macao University of Tourism, where I explored tourism marketing and advertising effectiveness. Before joining McGill, I earned an MS in Marketing Analytics from the University of Rochester’s Simon Business School.
 
 
 <h2>RESEARCH INTERESTS</h2>
