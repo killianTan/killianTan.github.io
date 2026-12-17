@@ -97,9 +97,9 @@ share: false
 
 /* Photo Gallery */
 .gallery-timeline .photo-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  display: block;
+  column-count: 3;
+  column-gap: 12px;
   margin: 0;
   padding: 0;
 }
@@ -108,30 +108,32 @@ share: false
 .gallery-timeline .photo-gallery a {
   display: block;
   width: 100%;
-  margin: 0;
+  margin: 0 0 12px;
   padding: 0;
-  overflow: hidden;
+  break-inside: avoid;
   border-radius: 6px;
   text-decoration: none;
   border: none;
 }
 
-/* Photo Style */
+/* Original Photo Ratio */
 .gallery-timeline .photo-gallery img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
   margin: 0;
   padding: 0;
   border-radius: 6px;
-  transition: transform 0.3s ease;
+  transform: none;
+  transition: opacity 0.3s ease;
 }
 
 /* Hover Effect */
 .gallery-timeline .photo-gallery a:hover img {
-  transform: scale(1.04);
+  transform: none;
+  opacity: 0.85;
 }
 
 /* Mobile Layout */
@@ -166,9 +168,13 @@ share: false
   }
 
   .gallery-timeline .photo-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
+  column-count: 2;
+  column-gap: 8px;
+}
+
+.gallery-timeline .photo-gallery a {
+  margin-bottom: 8px;
+}
 }
 
 </style>
