@@ -4,13 +4,17 @@
 
 <!-- Support for Academicons -->
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"></noscript>
+<noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+</noscript>
 
 <!-- Support for Font Awesome -->
- <link rel="preload" href="{{ base_path }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css"></noscript>
+<link rel="preload" href="{{ base_path }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="{{ base_path }}/assets/css/fontawesome.css">
+</noscript>
 
-<!-- favicon from https://commons.wikimedia.org/wiki/File:OOjs_UI_icon_academic-progressive.svg -->
+<!-- Favicon -->
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png"/>
 <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg"/>
 <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32"/>
@@ -22,11 +26,20 @@
 <!-- Academic Website Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
 <style>
 
-/* Global Font */
+/* ========================================
+   Global Font Settings
+   ======================================== */
+
+:root {
+  --academic-heading-font: "EB Garamond", Georgia, serif;
+  --academic-body-font: "Source Serif 4", Georgia, serif;
+}
+
+/* Global Body Font */
 html,
 body,
 p,
@@ -37,76 +50,150 @@ blockquote,
 button,
 input,
 textarea,
-select {
-  font-family: "Source Serif 4", Georgia, serif !important;
+select,
+figcaption {
+  font-family: var(--academic-body-font) !important;
 }
 
-/* Headings */
-h1, h2, h3, h4, h5, h6,
-.page__title,
-.archive__item-title,
-.author__name,
-.teaching-school,
-.research-header {
-  font-family: "EB Garamond", Georgia, serif !important;
-  font-weight: 600;
-}
+/* ========================================
+   Navigation Bar
+   ======================================== */
 
-/* Navigation Bar */
 .masthead,
 .masthead__menu,
 .masthead__menu-item,
 .greedy-nav,
 .greedy-nav a,
 .site-title {
-  font-family: "Source Serif 4", Georgia, serif !important;
+  font-family: var(--academic-body-font) !important;
 }
 
-/* Author Sidebar */
+/* ========================================
+   Author Sidebar
+   ======================================== */
+
 .sidebar,
 .author__bio,
 .author__urls,
 .author__urls a,
 .author__content,
 .author__urls-wrapper {
-  font-family: "Source Serif 4", Georgia, serif !important;
+  font-family: var(--academic-body-font) !important;
 }
 
-/* Main Content */
+/* ========================================
+   Main Content
+   ======================================== */
+
 .page,
 .page__content,
 .page__meta,
 .archive,
 .page__footer,
-figcaption {
-  font-family: "Source Serif 4", Georgia, serif !important;
+.page__footer-follow,
+.page__footer-copyright {
+  font-family: var(--academic-body-font) !important;
 }
 
-/* Teaching and Research */
+/* ========================================
+   Homepage
+   ======================================== */
+
+.research-interests,
+.research-interests span,
+.education-item,
+.education-degree,
+.education-date,
+.education-school,
+.home-contact {
+  font-family: var(--academic-body-font) !important;
+}
+
+/* ========================================
+   Research
+   ======================================== */
+
+.research-section,
+.research-item,
+.research-title,
+.research-authors,
+.research-journal,
+.research-link {
+  font-family: var(--academic-body-font) !important;
+}
+
+/* ========================================
+   Teaching
+   ======================================== */
+
 .teaching-section,
 .teaching-role,
 .teaching-course,
 .teaching-level,
-.teaching-term,
-.research-section {
-  font-family: "Source Serif 4", Georgia, serif !important;
+.teaching-term {
+  font-family: var(--academic-body-font) !important;
 }
 
-/* Main Text */
+/* ========================================
+   Gallery
+   ======================================== */
+
+.gallery-intro,
+.gallery-timeline,
+.timeline-item,
+.timeline-header,
+.timeline-date,
+.photo-gallery {
+  font-family: var(--academic-body-font) !important;
+}
+
+/* ========================================
+   Unified Heading Fonts
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.page__title,
+.page__content h1,
+.page__content h2,
+.page__content h3,
+.page__content h4,
+.archive__item-title,
+.author__name,
+.author__name a,
+.teaching-school,
+.research-header,
+.timeline-city {
+  font-family: var(--academic-heading-font) !important;
+  font-weight: 600;
+}
+
+/* ========================================
+   Main Text Size and Spacing
+   ======================================== */
+
 .page__content p,
 .page__content li {
   font-size: 17px;
   line-height: 1.78;
 }
 
-/* Light Mode Colors */
+/* ========================================
+   Light Mode Colors
+   ======================================== */
+
+/* Main Text */
 html:not([data-theme="dark"]) .page__content,
 html:not([data-theme="dark"]) .page__content p,
 html:not([data-theme="dark"]) .page__content li {
   color: #333333;
 }
 
-/* Heading Colors */
+/* Headings */
 html:not([data-theme="dark"]) h1,
 html:not([data-theme="dark"]) h2,
 html:not([data-theme="dark"]) h3,
@@ -115,13 +202,13 @@ html:not([data-theme="dark"]) .author__name {
   color: #1A1A1A;
 }
 
-/* Sidebar Colors */
+/* Sidebar */
 html:not([data-theme="dark"]) .author__bio,
 html:not([data-theme="dark"]) .author__urls {
   color: #333333;
 }
 
-/* Navigation Colors */
+/* Navigation */
 html:not([data-theme="dark"]) .greedy-nav a {
   color: #333333;
 }
