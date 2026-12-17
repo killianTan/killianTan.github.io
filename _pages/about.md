@@ -18,9 +18,9 @@ My interest in marketing research began during my undergraduate studies at Macao
 
 <h2>RESEARCH INTERESTS</h2>
 
-- Ads
-- Healthcare 
 - Digital Platforms
+- Retailing and Pricing
+- Ads
 
 
 <h2>EDUCATION</h2>
