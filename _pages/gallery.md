@@ -12,7 +12,10 @@ share: false
 
 ### Montreal, QC, Canada <span style="font-weight: normal; font-style: italic;">(2026 – Present)</span>
 
-*(Photos TBD)*
+<div class="photo-gallery" id="gallery-montreal">
+  <a href="/images/rochester1.jpg"><img src="/images/rochester1.jpg" alt="Montreal 1"></a>
+
+</div>
 
 ---
 
