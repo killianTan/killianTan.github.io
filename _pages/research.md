@@ -21,7 +21,7 @@ read_time: false
   padding-bottom: 10px;
   margin-top: 2em;
   margin-bottom: 1em;
-  border-bottom: 2px solid #87CEFA;
+  border-bottom: 1px solid #87CEFA;
 }
 
 /* First Section */
