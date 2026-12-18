@@ -97,58 +97,50 @@ share: false
 
 /* Photo Gallery */
 .gallery-timeline .photo-gallery {
-  display: block;
-  column-count: 4;
-  column-gap: 10px;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  column-count: auto;
   margin: 0;
   padding: 0;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .gallery-timeline .photo-gallery {
-    column-count: 3;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .gallery-timeline .photo-gallery {
-    column-count: 2;
-    column-gap: 8px;
-  }
 }
 
 /* Photo Container */
 .gallery-timeline .photo-gallery a {
   display: block;
-  width: 100%;
-  margin: 0 0 12px;
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto !important;
+  max-width: 160px;
+  margin: 0;
   padding: 0;
-  break-inside: avoid;
-  border-radius: 6px;
-  text-decoration: none;
   border: none;
+  border-radius: 5px;
+  text-decoration: none;
 }
 
 /* Original Photo Ratio */
 .gallery-timeline .photo-gallery img {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
+  width: auto !important;
+  height: auto !important;
+  max-width: 160px !important;
+  max-height: 180px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
   margin: 0;
   padding: 0;
-  border-radius: 6px;
-  transform: none;
+  border-radius: 5px;
+  transform: none !important;
   transition: opacity 0.3s ease;
 }
 
 /* Hover Effect */
 .gallery-timeline .photo-gallery a:hover img {
-  transform: none;
-  opacity: 0.85;
+  transform: none !important;
+  opacity: 0.8;
 }
 
 /* Mobile Layout */
@@ -183,157 +175,17 @@ share: false
   }
 
   .gallery-timeline .photo-gallery {
-  column-count: 2;
-  column-gap: 8px;
-}
+    gap: 8px;
+  }
 
-.gallery-timeline .photo-gallery a {
-  margin-bottom: 8px;
-}
+  .gallery-timeline .photo-gallery a {
+    max-width: 120px;
+  }
+
+  .gallery-timeline .photo-gallery img {
+    max-width: 120px !important;
+    max-height: 140px !important;
+  }
 }
 
 </style>
-
-<!-- Gallery Introduction -->
-
-<div class="gallery-intro">
-  A visual record of my journey across different cities.
-</div>
-
-<!-- Timeline Start -->
-
-<div class="gallery-timeline">
-
-  <!-- Montreal -->
-
-  <div class="timeline-item current">
-
-    <div class="timeline-header">
-      <span class="timeline-city">Montreal, QC, Canada</span>
-      <span class="timeline-date">2026 – Present</span>
-    </div>
-
-    <div class="photo-gallery" id="gallery-montreal">
-      <a href="/images/montreal1.jpg">
-        <img src="/images/montreal1.jpg" alt="Montreal 1">
-      </a>
-    </div>
-
-  </div>
-
-  <!-- Rochester -->
-
-  <div class="timeline-item">
-
-    <div class="timeline-header">
-      <span class="timeline-city">Rochester, NY, United States</span>
-      <span class="timeline-date">2024 – 2026</span>
-    </div>
-
-    <div class="photo-gallery" id="gallery-rochester">
-      <a href="/images/rochester1.jpg">
-        <img src="/images/rochester1.jpg" alt="Rochester 1">
-      </a>
-      <a href="/images/rochester2.jpg">
-        <img src="/images/rochester2.jpg" alt="Rochester 2">
-      </a>
-      <a href="/images/rochester3.jpg">
-        <img src="/images/rochester3.jpg" alt="Rochester 3">
-      </a>
-      <a href="/images/rochester4.jpg">
-        <img src="/images/rochester4.jpg" alt="Rochester 4">
-      </a>
-    </div>
-
-  </div>
-
-  <!-- Macao -->
-
-  <div class="timeline-item">
-
-    <div class="timeline-header">
-      <span class="timeline-city">Macao S.A.R.</span>
-      <span class="timeline-date">2019 – 2024</span>
-    </div>
-
-    <div class="photo-gallery" id="gallery-macao">
-      <a href="/images/macao1.jpg">
-        <img src="/images/macao1.jpg" alt="Macao 1">
-      </a>
-      <a href="/images/macao2.jpg">
-        <img src="/images/macao2.jpg" alt="Macao 2">
-      </a>
-      <a href="/images/macao3.jpg">
-        <img src="/images/macao3.jpg" alt="Macao 3">
-      </a>
-      <a href="/images/macao4.jpg">
-        <img src="/images/macao4.jpg" alt="Macao 4">
-      </a>
-      <a href="/images/macao5.jpg">
-        <img src="/images/macao5.jpg" alt="Macao 5">
-      </a>
-    </div>
-
-  </div>
-
-  <!-- Hefei -->
-
-  <div class="timeline-item">
-
-    <div class="timeline-header">
-      <span class="timeline-city">Hefei, Anhui, China</span>
-      <span class="timeline-date">Hometown</span>
-    </div>
-
-    <div class="photo-gallery" id="gallery-hefei">
-      <a href="/images/hefei1.jpg">
-        <img src="/images/hefei1.jpg" alt="Hefei 1">
-      </a>
-      <a href="/images/hefei2.jpg">
-        <img src="/images/hefei2.jpg" alt="Hefei 2">
-      </a>
-    </div>
-
-  </div>
-
-</div>
-
-<!-- Timeline End -->
-
-<!-- PhotoSwipe -->
-
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
-
-<script type="module" markdown="0">
-
-import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js';
-
-const galleryLinks = document.querySelectorAll('.photo-gallery a');
-
-galleryLinks.forEach(link => {
-  const img = link.querySelector('img');
-
-  if (img) {
-    const setDimensions = () => {
-      link.setAttribute('data-pswp-width', img.naturalWidth || 1200);
-      link.setAttribute('data-pswp-height', img.naturalHeight || 800);
-    };
-
-    if (img.complete) {
-      setDimensions();
-    } else {
-      img.addEventListener('load', setDimensions);
-    }
-  }
-});
-
-const lightbox = new PhotoSwipeLightbox({
-  gallery: '.photo-gallery',
-  children: 'a',
-  pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js')
-});
-
-lightbox.init();
-
-</script>
