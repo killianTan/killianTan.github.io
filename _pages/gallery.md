@@ -23,9 +23,13 @@ share: false
 
 /* Timeline Container */
 .gallery-timeline {
+  --indent: 32px;
+  --photo-height: clamp(200px, 18vw, 280px);
   position: relative;
   margin-left: 8px;
-  padding-left: 32px;
+  padding-left: var(--indent);
+  min-width: 0;
+  max-width: none;
 }
 
 /* Continuous Vertical Line */
@@ -40,20 +44,22 @@ share: false
 }
 
 /* Individual Timeline Section */
-.timeline-item {
+.gallery-timeline .timeline-item {
   position: relative;
+  min-width: 0;
+  max-width: none;
   padding-bottom: 42px;
 }
 
-.timeline-item:last-child {
+.gallery-timeline .timeline-item:last-child {
   padding-bottom: 10px;
 }
 
 /* Timeline Nodes */
-.timeline-item::before {
+.gallery-timeline .timeline-item::before {
   content: "";
   position: absolute;
-  left: -38px;
+  left: calc(-1 * var(--indent) - 6px);
   top: 9px;
   width: 13px;
   height: 13px;
@@ -65,7 +71,7 @@ share: false
 }
 
 /* Current City */
-.timeline-item.current::before {
+.gallery-timeline .timeline-item.current::before {
   background-color: #87CEFA;
   box-shadow: 0 0 0 4px rgba(135, 206, 250, 0.2);
 }
@@ -95,68 +101,107 @@ share: false
   opacity: 0.65;
 }
 
-/* Photo Gallery */
-.gallery-timeline .photo-gallery {
-  display: flex !important;
-  flex-wrap: wrap;
-  align-items: flex-start;
+/* Responsive Horizontal Gallery */
+.gallery-timeline .city-strip {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
   justify-content: flex-start;
-  gap: 10px;
-  column-count: auto;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
   margin: 0;
-  padding: 0;
+  padding: 0 0 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #B9DDF5 #F3F9FE;
 }
 
-/* Photo Container */
-.gallery-timeline .photo-gallery a {
+/* Individual Photo Container */
+.gallery-timeline .city-strip a {
   display: block;
   flex: 0 0 auto;
-  width: auto !important;
-  height: auto !important;
-  max-width: 160px;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   text-decoration: none;
+  scroll-snap-align: start;
 }
 
 /* Original Photo Ratio */
-.gallery-timeline .photo-gallery img {
+.gallery-timeline .city-strip img {
   display: block;
   width: auto !important;
-  height: auto !important;
-  max-width: 160px !important;
-  max-height: 180px !important;
+  height: var(--photo-height) !important;
+  max-width: none !important;
+  max-height: none !important;
   aspect-ratio: auto !important;
   object-fit: contain !important;
   margin: 0;
   padding: 0;
-  border-radius: 5px;
+  border-radius: 6px;
   transform: none !important;
   transition: opacity 0.3s ease;
 }
 
 /* Hover Effect */
-.gallery-timeline .photo-gallery a:hover img {
-  transform: none !important;
-  opacity: 0.8;
+@media (hover: hover) {
+  .gallery-timeline .city-strip a:hover img {
+    transform: none !important;
+    opacity: 0.85;
+  }
+}
+
+/* Keyboard Navigation */
+.city-strip a:focus-visible {
+  outline: 3px solid #365F80;
+  outline-offset: -3px;
+}
+
+/* Scrollbar */
+.gallery-timeline .city-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.gallery-timeline .city-strip::-webkit-scrollbar-track {
+  background: #F3F9FE;
+  border-radius: 10px;
+}
+
+.gallery-timeline .city-strip::-webkit-scrollbar-thumb {
+  background: #B9DDF5;
+  border-radius: 10px;
+}
+
+.gallery-timeline .city-strip::-webkit-scrollbar-thumb:hover {
+  background: #87CEFA;
 }
 
 /* Mobile Layout */
 @media (max-width: 600px) {
 
   .gallery-timeline {
+    --indent: 23px;
+    --photo-height: 170px;
     margin-left: 6px;
-    padding-left: 23px;
   }
 
-  .timeline-item {
+  .gallery-timeline .timeline-item {
     padding-bottom: 32px;
   }
 
-  .timeline-item::before {
-    left: -29px;
+  .gallery-timeline .timeline-item::before {
     top: 7px;
   }
 
@@ -174,64 +219,12 @@ share: false
     margin-bottom: 12px;
   }
 
-  .gallery-timeline .photo-gallery {
+  .gallery-timeline .city-strip {
     gap: 8px;
   }
 
-  .gallery-timeline .photo-gallery a {
-    max-width: 120px;
-  }
-
-  .gallery-timeline .photo-gallery img {
-    max-width: 120px !important;
-    max-height: 140px !important;
-  }
 }
 
-  /* Horizontal Photo Scrolling */
-.gallery-timeline .photo-gallery {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 10px;
-}
-
-/* Individual Photos */
-.gallery-timeline .photo-gallery a {
-  flex: 0 0 auto !important;
-  scroll-snap-align: start;
-  margin: 0 !important;
-}
-
-/* Scrollbar */
-.gallery-timeline .photo-gallery::-webkit-scrollbar {
-  height: 4px;
-}
-
-.gallery-timeline .photo-gallery::-webkit-scrollbar-track {
-  background: #F3F9FE;
-  border-radius: 10px;
-}
-
-.gallery-timeline .photo-gallery::-webkit-scrollbar-thumb {
-  background: #B9DDF5;
-  border-radius: 10px;
-}
-
-.gallery-timeline .photo-gallery::-webkit-scrollbar-thumb:hover {
-  background: #87CEFA;
-}
-  
 </style>
 
 <!-- Gallery Introduction -->
@@ -242,9 +235,9 @@ share: false
 
 <!-- Timeline Start -->
 
-<div class="gallery-timeline">
+<div class="gallery-timeline" markdown="0">
 
-  <!-- Montreal -->
+  <!-- ================= Montreal ================= -->
 
   <div class="timeline-item current">
 
@@ -253,15 +246,18 @@ share: false
       <span class="timeline-date">2026 – Present</span>
     </div>
 
-    <div class="photo-gallery" id="gallery-montreal">
+    <div class="city-strip" id="gallery-montreal"
+         role="region" aria-label="Montreal photos" tabindex="0">
+
       <a href="/images/montreal1.jpg">
         <img src="/images/montreal1.jpg" alt="Montreal 1">
       </a>
+
     </div>
 
   </div>
 
-  <!-- Rochester -->
+  <!-- ================= Rochester ================= -->
 
   <div class="timeline-item">
 
@@ -270,24 +266,30 @@ share: false
       <span class="timeline-date">2024 – 2026</span>
     </div>
 
-    <div class="photo-gallery" id="gallery-rochester">
+    <div class="city-strip" id="gallery-rochester"
+         role="region" aria-label="Rochester photos" tabindex="0">
+
       <a href="/images/rochester1.jpg">
         <img src="/images/rochester1.jpg" alt="Rochester 1">
       </a>
+
       <a href="/images/rochester2.jpg">
         <img src="/images/rochester2.jpg" alt="Rochester 2">
       </a>
+
       <a href="/images/rochester3.jpg">
         <img src="/images/rochester3.jpg" alt="Rochester 3">
       </a>
+
       <a href="/images/rochester4.jpg">
         <img src="/images/rochester4.jpg" alt="Rochester 4">
       </a>
+
     </div>
 
   </div>
 
-  <!-- Macao -->
+  <!-- ================= Macao ================= -->
 
   <div class="timeline-item">
 
@@ -296,27 +298,34 @@ share: false
       <span class="timeline-date">2019 – 2024</span>
     </div>
 
-    <div class="photo-gallery" id="gallery-macao">
+    <div class="city-strip" id="gallery-macao"
+         role="region" aria-label="Macao photos" tabindex="0">
+
       <a href="/images/macao1.jpg">
         <img src="/images/macao1.jpg" alt="Macao 1">
       </a>
+
       <a href="/images/macao2.jpg">
         <img src="/images/macao2.jpg" alt="Macao 2">
       </a>
+
       <a href="/images/macao3.jpg">
         <img src="/images/macao3.jpg" alt="Macao 3">
       </a>
+
       <a href="/images/macao4.jpg">
         <img src="/images/macao4.jpg" alt="Macao 4">
       </a>
+
       <a href="/images/macao5.jpg">
         <img src="/images/macao5.jpg" alt="Macao 5">
       </a>
+
     </div>
 
   </div>
 
-  <!-- Hefei -->
+  <!-- ================= Hefei ================= -->
 
   <div class="timeline-item">
 
@@ -325,13 +334,17 @@ share: false
       <span class="timeline-date">Hometown</span>
     </div>
 
-    <div class="photo-gallery" id="gallery-hefei">
+    <div class="city-strip" id="gallery-hefei"
+         role="region" aria-label="Hefei photos" tabindex="0">
+
       <a href="/images/hefei1.jpg">
         <img src="/images/hefei1.jpg" alt="Hefei 1">
       </a>
+
       <a href="/images/hefei2.jpg">
         <img src="/images/hefei2.jpg" alt="Hefei 2">
       </a>
+
     </div>
 
   </div>
@@ -349,29 +362,48 @@ share: false
 
 import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js';
 
-const galleryLinks = document.querySelectorAll('.photo-gallery a');
+const galleryLinks = document.querySelectorAll('.city-strip a');
 
 galleryLinks.forEach(link => {
+
   const img = link.querySelector('img');
 
   if (img) {
+
     const setDimensions = () => {
-      link.setAttribute('data-pswp-width', img.naturalWidth || 1200);
-      link.setAttribute('data-pswp-height', img.naturalHeight || 800);
+
+      if (!img.naturalWidth) return;
+
+      link.setAttribute(
+        'data-pswp-width',
+        img.naturalWidth
+      );
+
+      link.setAttribute(
+        'data-pswp-height',
+        img.naturalHeight
+      );
+
     };
 
-    if (img.complete) {
-      setDimensions();
-    } else {
-      img.addEventListener('load', setDimensions);
-    }
+    img.addEventListener('load', setDimensions, {
+      once: true
+    });
+
+    setDimensions();
+
   }
+
 });
 
 const lightbox = new PhotoSwipeLightbox({
-  gallery: '.photo-gallery',
+
+  gallery: '.city-strip',
   children: 'a',
-  pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js')
+
+  pswpModule: () =>
+    import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js')
+
 });
 
 lightbox.init();
