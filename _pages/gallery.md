@@ -196,7 +196,8 @@ share: false
   justify-content: flex-start;
   gap: 12px;
   width: 100%;
-  max-width: 560px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
