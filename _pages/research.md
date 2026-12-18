@@ -33,7 +33,7 @@ read_time: false
 
 ## Research in Progress
 
-* The Social Network Effect of Gaming Platforms — *In Progress*
+* The Social Network Effect of Gaming Platforms (with Yu Ma and Clarice Zhao)
 
 ## Selected Undergraduate Research <span style="font-weight: normal; font-style: italic;">(In Tourism)</span>
 
