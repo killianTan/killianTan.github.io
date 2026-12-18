@@ -213,6 +213,86 @@ html:not([data-theme="dark"]) .greedy-nav a {
   color: #333333;
 }
 
+  /* ========================================
+   Navigation Bar
+   ======================================== */
+
+/* Navigation Items */
+.greedy-nav .visible-links a[href] {
+  display: inline-block;
+  padding: 8px 20px;
+  margin: 0 3px;
+  border: none !important;
+  border-radius: 3px;
+  background-color: transparent;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transition: background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+/* Remove Default Underline */
+.greedy-nav .visible-links a[href]::before,
+.greedy-nav .visible-links a[href]::after {
+  display: none !important;
+}
+
+/* Hover Effect */
+.greedy-nav .visible-links a[href]:hover {
+  background-color: #E8F4FC !important;
+  color: #365F80 !important;
+}
+
+/* Active Page */
+.greedy-nav .visible-links a.nav-current,
+.greedy-nav .visible-links a.nav-current:hover {
+  background-color: #365F80 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] .greedy-nav a.nav-current {
+  background-color: #48799E !important;
+  color: #FFFFFF !important;
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+  .greedy-nav .visible-links a[href] {
+    padding: 6px 12px;
+    margin: 0 2px;
+  }
+}
+  
 </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  function normalizePath(path) {
+    return path.replace(/index\.html$/, "")
+               .replace(/\/+$/, "") || "/";
+  }
+
+  const currentPath = normalizePath(window.location.pathname);
+
+  document.querySelectorAll(".greedy-nav a[href]").forEach(function (link) {
+
+    const url = new URL(link.href, window.location.href);
+
+    if (url.origin !== window.location.origin) return;
+    if (link.getAttribute("href").startsWith("#")) return;
+
+    const linkPath = normalizePath(url.pathname);
+
+    if (linkPath === currentPath) {
+      link.classList.add("nav-current");
+      link.setAttribute("aria-current", "page");
+    }
+
+  });
+
+});
+</script>
 
 <!-- end custom head snippets -->
