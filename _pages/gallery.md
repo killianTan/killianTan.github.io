@@ -188,6 +188,49 @@ share: false
   }
 }
 
+  /* Horizontal Photo Scrolling */
+.gallery-timeline .photo-gallery {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+}
+
+/* Individual Photos */
+.gallery-timeline .photo-gallery a {
+  flex: 0 0 auto !important;
+  scroll-snap-align: start;
+  margin: 0 !important;
+}
+
+/* Scrollbar */
+.gallery-timeline .photo-gallery::-webkit-scrollbar {
+  height: 4px;
+}
+
+.gallery-timeline .photo-gallery::-webkit-scrollbar-track {
+  background: #F3F9FE;
+  border-radius: 10px;
+}
+
+.gallery-timeline .photo-gallery::-webkit-scrollbar-thumb {
+  background: #B9DDF5;
+  border-radius: 10px;
+}
+
+.gallery-timeline .photo-gallery::-webkit-scrollbar-thumb:hover {
+  background: #87CEFA;
+}
+  
 </style>
 
 <!-- Gallery Introduction -->
