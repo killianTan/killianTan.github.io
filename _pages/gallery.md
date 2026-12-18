@@ -98,10 +98,25 @@ share: false
 /* Photo Gallery */
 .gallery-timeline .photo-gallery {
   display: block;
-  column-count: 3;
-  column-gap: 12px;
+  column-count: 4;
+  column-gap: 10px;
   margin: 0;
   padding: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .gallery-timeline .photo-gallery {
+    column-count: 3;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery-timeline .photo-gallery {
+    column-count: 2;
+    column-gap: 8px;
+  }
 }
 
 /* Photo Container */
